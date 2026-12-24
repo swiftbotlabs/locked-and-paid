@@ -1,0 +1,1 @@
+{"type": "module", "private": true, "name": "locked-and-paid", "scripts": {"test": "node --test test/*.test.mjs"}}

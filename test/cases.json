@@ -1,0 +1,92 @@
+{
+ "cases": [
+  {
+   "route": "/v1/tvl",
+   "query": "On 3 March 2025, did Avalanche or Sui hold more total value locked? Both figures.",
+   "must": [
+    "^Sui",
+    "1\\.44 billion",
+    "1\\.20 billion"
+   ]
+  },
+  {
+   "route": "/v1/tvl",
+   "query": "On which day of 2024 did Scroll TVL peak, and at what level?",
+   "must": [
+    "585\\.5 million",
+    "17 October 2024"
+   ]
+  },
+  {
+   "route": "/v1/tvl",
+   "query": "How did Optimism TVL change in the 365 days after 5 March 2023?",
+   "must": [
+    "grew 6\\.8%",
+    "996\\.4 million"
+   ]
+  },
+  {
+   "route": "/v1/tvl",
+   "query": "What was total value locked across protocols on Hedera on 12 January 2026?",
+   "must": [
+    "65\\.96 million"
+   ]
+  },
+  {
+   "route": "/v1/yield",
+   "query": "best usdt lending rate on arbitrum",
+   "must": [
+    "USDT",
+    "on Arbitrum pays"
+   ]
+  },
+  {
+   "route": "/v1/yield",
+   "query": "Compare Aave and Compound USDC supply APY on Ethereum",
+   "must": [
+    "Aave",
+    "Compound"
+   ]
+  },
+  {
+   "route": "/v1/tvl",
+   "query": "Top 3 chains by TVL",
+   "must": [
+    "^1\\. Ethereum"
+   ]
+  },
+  {
+   "route": "/v1/tvl",
+   "query": "Is Aave's TVL above $900 billion?",
+   "must": [
+    "^No\\. .* locked in Aave"
+   ]
+  },
+  {
+   "route": "/v1/yield",
+   "query": "What is the current SOL staking yield?",
+   "must": [
+    "JITOSOL on Solana pays"
+   ]
+  },
+  {
+   "route": "/v1/tvl",
+   "query": "How much is locked in the Marzipan Bridge protocol?",
+   "status": "not_found",
+   "must": [
+    "Marzipan Bridge\" is in DefiLlama"
+   ]
+  }
+ ],
+ "changed": [
+  {
+   "route": "/v1/tvl",
+   "query": "How did Optimism TVL change in the 365 days after 5 March 2023?",
+   "from": "996",
+   "to": "496",
+   "must": [
+    "fell \\d+\\.\\d%"
+   ]
+  }
+ ]
+}

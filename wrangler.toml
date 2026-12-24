@@ -1,0 +1,29 @@
+name = "telegraph-m13-defi"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = true
+
+[dev]
+port = 8908
+
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "BUDGET"
+class_name = "Budget"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Budget"]
+
+[[kv_namespaces]]
+binding = "LISTS"
+id = "4cead9b8bf7b47ae874cebfc526bfef4"
+
+[triggers]
+crons = ["7,37 * * * *", "22,52 * * * *"]

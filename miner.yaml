@@ -1,0 +1,124 @@
+version: "1"
+kind: miner
+slug: locked-and-paid
+protocol: generic
+name: "Locked and Paid: value locked in protocols and chains on any day, and what pools pay"
+description: >-
+  Total value locked in a chain now or on any past day, with peaks, lows, changes and side-by-side comparisons; value
+  locked in a protocol by version and chain, now or on a past day, with the change between two dates; one pool named by
+  its address; the DEX pool liquidity behind one token address; and the current yield of a pool, vault or staking protocol, split into base and reward
+  yield, or the highest-paying listed pools for a token. A language model may complete the answer from what was read.
+  A wording that adds a figure found neither in the record nor in the question, or that contradicts the record, is
+  discarded for the plain sentence. details.method says which one was used.
+base_url: https://telegraph-m13-defi.swiftbotlab.workers.dev
+auth:
+  type: none
+docs:
+  website: https://telegraph-m13-defi.swiftbotlab.workers.dev
+  repository: https://github.com/swiftbotlabs/locked-and-paid
+rate_limit_per_sec: 10
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+endpoints:
+  - path: /v1/tvl
+    external_path: /v1/tvl
+    method: GET
+    description: >-
+      Dollar value locked in a chain or protocol, now or on a stated date, the change between two dates, which of
+      several holds more, or the pool liquidity of a token address.
+    intents: [TVL_LOOKUP_GENERAL]
+    params:
+      query:
+        required:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "The full question in plain language, kept word for word, with every name, number, date, address or hash it holds. Example: How did Pendle's total value locked change between 1 March 2026 and 1 June 2026?"
+  - path: /v1/yield
+    external_path: /v1/yield
+    method: GET
+    description: >-
+      Current APY of a lending pool, vault, liquidity pool or staking protocol, in percent and basis points, with base
+      and reward parts, the 30-day mean and the deposit size; and APR to APY sums from the question's own figures.
+    intents: [CRYPTO_YIELD_RATE_GENERAL]
+    params:
+      query:
+        required:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "The full question in plain language, kept word for word, with every name, number, date, address or hash it holds. Example: What does staking ETH with Lido pay right now?"
+# Request and answer shapes, and where each field sits
+input_schema:
+  type: object
+  properties:
+    query:
+      type: string
+      description: The full question in plain language, word for word.
+  required:
+  - query
+output_schema:
+  type: object
+  properties:
+    name:
+      type:
+      - string
+      - 'null'
+      description: Protocol, chain or token the value is for
+    tvl_usd:
+      type:
+      - number
+      - 'null'
+      description: Value locked in US dollars
+    answer:
+      type: string
+      description: The answer in one to three plain sentences, verdict first.
+    apy_bps:
+      type:
+      - number
+      - 'null'
+      description: Current APY in basis points
+    status:
+      type: string
+      description: ok, not_found, bad_input or error
+    confidence:
+      type: number
+      description: 0 to 1
+  required:
+  - answer
+intent_mapping:
+  TVL_LOOKUP_GENERAL:
+    endpoint: /v1/tvl
+    input:
+      query:
+        from: question
+        how: The user's complete question, copied word for word from its first word to its last, with every name, number,
+          date, address, hash and stated fact. Do not shorten, summarise or rephrase it.
+    output:
+      protocol_or_chain:
+        path: name
+      tvl_usd:
+        path: tvl_usd
+      answer:
+        path: answer
+  CRYPTO_YIELD_RATE_GENERAL:
+    endpoint: /v1/yield
+    input:
+      query:
+        from: question
+        how: The user's complete question, copied word for word from its first word to its last, with every name, number,
+          date, address, hash and stated fact. Do not shorten, summarise or rephrase it.
+    output:
+      supply_apy:
+        path: apy_bps
+      answer:
+        path: answer
+# End of shapes
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    reason_field: answer
+  supported_intents:
+    - TVL_LOOKUP_GENERAL
+    - CRYPTO_YIELD_RATE_GENERAL
